@@ -1,0 +1,406 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tile white and concrete come from urban-village facades. Blue marks fences and redevelopment; green marks access and connections. */
+:root {
+  color-scheme: light;
+  --tile: #f4f6f5;
+  --concrete: #dde1de;
+  --rule: #b6bebb;
+  --ink: #1d2528;
+  --muted: #4b585c;
+  --fence: #1e5aa8;
+  --fence-dark: #154483;
+  --line: #006b31;
+  --sans: "Archivo", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  /* The minimum is in pixels so enlarged text does not also shrink the room for maps and images on phones. */
+  --gutter: clamp(16px, 4.5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--tile); color: var(--ink); font-family: var(--sans); }
+figure, h1, h2, h3, h4, p { margin: 0; }
+img, picture, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible { outline: 3px solid var(--fence); outline-offset: 3px; }
+dfn { font-style: normal; font-weight: 650; }
+.wrap { width: min(100% - 2 * var(--gutter), 1320px); margin-inline: auto; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; z-index: 2; top: .5rem; left: .5rem; max-width: calc(100% - 1rem); padding: .7rem; background: var(--tile); overflow-wrap: anywhere; }
+
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: .3rem 1.5rem; padding-block: .4rem; }
+.wordmark { font-size: 1.35rem; font-stretch: 75%; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
+.wordmark span { margin-inline-start: .35rem; color: var(--muted); font-size: 1rem; font-weight: 500; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem, 2.2vw, 2rem); }
+.masthead nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 550; text-decoration: none; }
+.masthead nav a:hover { text-decoration: underline; text-decoration-color: var(--line); }
+
+/* Hero: the 2010 street, with a construction hoarding along its front. */
+.hero-photo { position: relative; }
+/* The crop keeps the towers' upper floors and the street; the caption sits below the photo so it covers neither. */
+.hero-photo img { width: 100%; height: clamp(13rem, 48vh, 34rem); object-fit: cover; object-position: center 72%; }
+.hero-photo figcaption { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: 0; padding: .35rem var(--gutter); background: var(--tile); font-size: .85rem; line-height: 1.35; }
+.hoarding { border-top: 6px solid var(--fence-dark); background-color: var(--fence); background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .08) 0 3px, transparent 3px 26px); color: #fff; }
+.hoarding-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; gap: 1.25rem clamp(2rem, 5vw, 5rem); padding-block: clamp(1.4rem, 3.5vw, 2.75rem); }
+.hero-edition { margin-bottom: .55rem; color: #fff; font-size: .95rem; font-weight: 600; }
+/* Long words in headings and the edit view break rather than push the page sideways when text is enlarged. */
+h2, h3, .textbook-edit, .concept-name { overflow-wrap: anywhere; }
+p, li, figcaption, blockquote, td, th, dd { overflow-wrap: break-word; }
+h1 { font-size: clamp(3rem, 7.2vw, 6.9rem); font-stretch: 62%; font-weight: 800; line-height: .9; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.hero-subtitle { margin-top: .7rem; font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.25; }
+.hero-lede p { font: 1.1rem/1.58 var(--serif); }
+.hoarding a { color: inherit; }
+/* Citation underlines on the blue band follow the white text so they stay visible. */
+.hoarding .ref, .hero .ref { text-decoration-color: currentColor; }
+.hoarding :focus-visible { outline-color: #fff; }
+.read-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .75rem; font-size: 1rem; font-weight: 650; }
+.primary-link { padding-inline: .95rem; background: var(--ink); color: var(--tile); text-decoration: none; }
+.primary-link:hover { text-decoration: underline; text-decoration-color: currentColor; }
+.hoarding .primary-link { background: var(--tile); color: var(--ink); }
+
+/* Shared section rhythm and type scale (18 px serif body, 1.25 ratio). */
+.chapter, .intro { padding-block: clamp(2.75rem, 6vw, 5.5rem); scroll-margin-top: .75rem; }
+.intro { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+label, input { -webkit-tap-highlight-color: transparent; }
+.chapter-heading { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+h2 { font-size: clamp(1.95rem, 3.4vw, 2.9rem); font-stretch: 75%; font-weight: 750; line-height: 1.02; text-wrap: balance; }
+h3 { margin-bottom: .45rem; font-size: 1.38rem; font-stretch: 87.5%; font-weight: 700; line-height: 1.18; }
+.chapter-heading > p { max-width: 64ch; margin-top: .9rem; font: 1.16rem/1.6 var(--serif); }
+.prose p, .ledger p, .ladder-text p, .scale-pair p, .scale-takeaway, .flow-evidence article > p:last-child { max-width: 66ch; font: 1.125rem/1.66 var(--serif); }
+.prose p + p, .ladder-text p + p { margin-top: .85rem; }
+.ref { display: inline; color: var(--line); font: 700 .76em/1.35 var(--sans); }
+figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.46; }
+.chapter:target .chapter-heading h2, .intro:target > h2 { position: relative; }
+.chapter:target .chapter-heading h2::before, .intro:target > h2::before { content: ""; position: absolute; inset: .1em auto auto -.75rem; width: .25rem; height: .8em; background: var(--line); }
+.limit { max-width: 66ch; margin-top: clamp(1.75rem, 4vw, 2.75rem); padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--muted); font: italic 1.06rem/1.55 var(--serif); }
+
+/* The four concepts form the spine: each word holds its place while the reader moves through its section. */
+.concept + .concept { padding-top: 0; }
+.concept-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); }
+.concept-name { position: sticky; top: 1.25rem; align-self: start; padding-top: .55rem; border-top: 6px solid var(--ink); font-size: clamp(2.7rem, 6vw, 5.6rem); font-stretch: 62%; font-weight: 800; line-height: .92; }
+.concept-body { container: concept / inline-size; min-width: 0; }
+
+/* Why §9.4: the revision shown as an edit to the textbook. */
+.intro > h2 { margin-bottom: 1.3rem; }
+.intro > .primary-link { margin-top: 1.5rem; }
+.textbook-edit { max-width: 58rem; margin-top: clamp(1.75rem, 4vw, 2.5rem); padding: clamp(1rem, 3vw, 2rem); border-left: 5px solid var(--ink); background: var(--concrete); }
+.edit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; margin: 0 0 .75rem; color: var(--ink); font-size: .95rem; font-weight: 600; }
+.edit-head > span { max-width: 46ch; }
+.edit-toggle[hidden] { display: none; }
+.edit-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 650; cursor: pointer; }
+.edit-toggle input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--line); }
+.textbook-edit blockquote { margin: 0; padding: .7rem 0 .7rem 1rem; border-left: 3px solid var(--rule); }
+.textbook-edit blockquote p { max-width: 66ch; font: 1.08rem/1.6 var(--serif); }
+.textbook-edit ins { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem .8rem; margin: .4rem 0 .9rem; padding: .75rem 1rem; border-left: 5px solid var(--line); background: var(--tile); text-decoration: none; font: 1.06rem/1.58 var(--serif); }
+/* Each numbered revision starts on its own line. */
+.edit-step { display: block; margin-top: .55rem; }
+.ins-label { padding-top: .18rem; color: var(--line); font: 700 .82rem/1.2 var(--sans); }
+.edit-link { margin-left: .35rem; font: 650 .95rem var(--sans); }
+.textbook-edit[data-hide-insertions] ins { display: none; }
+
+/* Location: zoom ladder. Stacked on narrow screens; on wide screens each step puts its map and caption beside its text,
+   and the figure stays in view while that step's text scrolls past. Each caption stays with its own map. */
+.ladder-step + .ladder-step { margin-top: clamp(2rem, 5vw, 3.25rem); }
+.ladder-step { display: grid; gap: 1rem; }
+.ladder-figure { max-width: 26rem; }
+.ladder-figure img { width: 100%; }
+/* Narrow screens read heading, map, then text, so each map follows its heading directly. */
+@media screen and (min-width: 961px) {
+  .ladder-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: .6rem; align-items: start; }
+  .ladder-step > h3 { grid-column: 1; grid-row: 1; padding-left: calc(1rem + 4px); }
+  .ladder-text { grid-column: 1; grid-row: 2; padding-left: 1rem; border-left: 4px solid var(--rule); }
+  .ladder-figure { grid-column: 2; grid-row: 1 / span 2; max-width: 30rem; }
+}
+/* The figure only stays in view when the window is tall enough to show the whole map and its caption. */
+@media screen and (min-width: 961px) and (min-height: 760px) {
+  /* The script pins a figure beside its text only after measuring that the map, caption, and top inset fit the window. */
+  .ladder-figure.can-stick { position: sticky; top: 1.25rem; }
+}
+
+/* Location: satellite comparison. Stacked by default; a slider when the script runs. */
+.compare { max-width: 44rem; margin-top: clamp(2.25rem, 5vw, 3.5rem); }
+/* Leave room for dates and the focused control when the comparison is stacked. */
+@media screen {
+  /* Only the scripted slider is sized against the window; without the script both frames stay wide enough for the
+     viewport-chosen labels to read at 12 CSS px or more. */
+  .compare.is-enhanced { max-width: min(44rem, max(234px, calc((100vh - 9rem - 32px) * 0.93))); }
+}
+/* In short windows, put dates and the slider beside the image when the text column has room. */
+@media screen and (max-height: 760px) {
+  @container concept (min-width: 480px) {
+    .compare.is-enhanced { display: grid; grid-template-columns: minmax(min(234px, 100%), min(44rem, max(234px, calc((100vh - 32px) * 0.93)))) minmax(0, 18rem); column-gap: 1.5rem; max-width: none; align-items: start; }
+    .compare.is-enhanced > .compare-control label { overflow-wrap: anywhere; }
+    .compare.is-enhanced > * { grid-column: 1 / -1; }
+    .compare.is-enhanced > .compare-frame { grid-column: 1; grid-row: 2 / span 2; }
+    .compare.is-enhanced > .compare-dates { grid-column: 2; grid-row: 2; flex-direction: column; margin-top: 0; }
+    .compare.is-enhanced > .compare-dates span:last-child { margin-left: 0; }
+    .compare.is-enhanced > .compare-control { grid-column: 2; grid-row: 3; align-self: start; }
+    .compare.is-enhanced > figcaption { grid-row: 4; max-width: 66ch; }
+  }
+}
+/* Without the script the two frames stack, so each stays wide enough for 12 px landmark labels. */
+.compare-frame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.compare-image { position: relative; }
+.compare-image > img { width: 100%; image-rendering: pixelated; }
+.compare-overlay { position: absolute; inset: 0 0 auto 0; pointer-events: none; }
+.compare-overlay img { width: 100%; }
+.compare-image figcaption { margin-top: .35rem; color: var(--ink); font-weight: 700; }
+.compare.is-enhanced .compare-frame { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 0; cursor: ew-resize; touch-action: pan-y pinch-zoom; user-select: none; }
+.compare.is-enhanced .compare-frame img { -webkit-user-drag: none; }
+.compare.is-enhanced .compare-image { grid-area: 1 / 1; }
+/* 2018 sits on top, cut off at the divider, so the 2024 frame shows to its right. */
+.compare.is-enhanced .compare-before { z-index: 1; }
+.compare.is-enhanced .compare-before > img { clip-path: inset(0 calc(100% - var(--reveal, 50%)) 0 0); }
+/* With the slider, each frame's date moves to one wrapping row below the image; the per-frame captions stay for screen readers. */
+.compare.is-enhanced .compare-image figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.compare-dates { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin-top: .3rem; font-weight: 700; }
+.compare-dates span:first-child::before { content: "← "; }
+.compare-dates span:last-child { margin-left: auto; }
+.compare-dates span:last-child::after { content: " →"; }
+.compare.is-enhanced .compare-frame::after { content: ""; position: absolute; z-index: 3; inset: 0 auto 0 var(--reveal, 50%); width: 3px; background: #fff; box-shadow: 0 0 0 1px var(--ink); transform: translateX(-50%); }
+/* The script adds one landmark overlay and a grip above the divider; the per-frame overlays remain for the stacked, script-free view. */
+.compare.is-enhanced .compare-image .compare-overlay { display: none; }
+.compare-overlay-top { position: absolute; z-index: 5; inset: 0 0 auto 0; pointer-events: none; }
+.compare-grip { position: absolute; z-index: 4; top: 72%; left: clamp(1.2rem, var(--reveal, 50%), calc(100% - 1.2rem)); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font: 700 1.15rem/1 var(--sans); transform: translate(-50%, -50%); pointer-events: none; }
+.compare-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-top: .6rem; font-weight: 650; }
+.compare-control input { flex: 1 0 100%; order: -1; }
+/* The range sits first, so a status line that rewraps during a drag cannot move the track under the pointer. */
+.compare-status { order: 2; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+.compare-control input { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--ink); }
+
+/* Place */
+.place-lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: end; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.place-photo img { width: 100%; }
+.pullquote { max-width: 26ch; padding-left: 1rem; border-left: 5px solid var(--line); font: 600 clamp(1.35rem, 2.3vw, 1.85rem)/1.3 var(--serif); }
+.pullquote .ref { font-size: .55em; }
+.pullquote-source { display: block; margin-top: .6rem; color: var(--muted); font: 600 .95rem/1.4 var(--sans); }
+.pullquote-source .ref { font-size: .8em; }
+.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem); }
+.ledger article { border-top: 3px solid var(--ink); padding-top: .8rem; }
+
+/* Space */
+.links-map { max-width: 60rem; }
+.links-map img { width: 100%; }
+.flow-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem); margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.flow-evidence article { border-top: 3px solid var(--ink); padding-top: .8rem; }
+.flow-date { margin-bottom: .45rem; color: var(--muted); font-size: .92rem; font-weight: 600; }
+.space-note { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+
+/* Scale: two levels, then the relocation explorer. */
+.scale-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); }
+.scale-pair article { border-top: 3px solid var(--ink); padding-top: .8rem; }
+.explorer { container: explorer / inline-size; margin-top: clamp(2rem, 5vw, 3rem); padding: clamp(1rem, 3vw, 2rem); background: var(--concrete); }
+.explorer-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; margin: .6rem 0 1.1rem; padding: 0; border: 0; }
+.explorer-controls label { max-width: 100%; }
+.explorer-controls input { flex: none; }
+.explorer-controls label span { min-width: 0; overflow-wrap: anywhere; }
+.explorer-controls legend { float: left; width: 100%; margin-bottom: .45rem; padding: 0; font-weight: 650; }
+.explorer-controls label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .3rem .75rem .3rem .6rem; border: 2px solid var(--ink); background: var(--tile); font-weight: 650; cursor: pointer; }
+/* The native radio stays visible, so the selected measure still shows in forced-colors mode and without :has(). */
+.explorer-controls input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--line); cursor: pointer; }
+@supports selector(:has(*)) {
+  .explorer-controls label:has(input:checked) { background: var(--ink); color: var(--tile); }
+  .explorer-controls label:has(input:focus-visible) { outline: 3px solid var(--fence); outline-offset: 3px; }
+  .explorer-controls input:focus-visible { outline: none; }
+}
+.explorer-chart { --label: minmax(9rem, 17rem); --value: 9.5rem; gap: .45rem; }
+.explorer-chart:not([hidden]) { display: grid; }
+.explorer-axis, .explorer-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) var(--value); align-items: center; gap: .3rem .8rem; }
+.explorer-axis { grid-template-areas: ". worse better"; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.explorer-axis .axis-worse { grid-area: worse; justify-self: start; }
+.explorer-axis .axis-better { grid-area: better; justify-self: end; }
+.explorer-chart:not([data-measure="tenure"]) .explorer-axis { grid-template-areas: ". track ."; }
+/* Both direction labels share the bar track; each keeps to its own half so long labels wrap instead of colliding. */
+.explorer-chart:not([data-measure="tenure"]) .explorer-axis span { grid-area: track; min-width: 0; max-width: calc(50% - .5rem); overflow-wrap: anywhere; }
+.explorer-axis .axis-better { text-align: right; }
+.row-label { font-size: .95rem; font-weight: 600; line-height: 1.25; }
+.row-track { position: relative; height: 1.6rem; background: var(--tile); }
+.explorer-chart:not([data-measure="tenure"]) .row-track::before { content: ""; position: absolute; inset: -.2rem auto -.2rem 50%; width: 2px; background: var(--ink); }
+.row-bar { position: absolute; inset-block: .2rem; width: calc(50% * var(--size, 0)); }
+.row-bar[data-direction="better"] { left: 50%; background: var(--line); }
+.row-bar[data-direction="worse"] { right: 50%; border: 2px solid var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 6px); }
+.explorer-chart[data-neutral] .row-bar { border: 0; background: var(--muted); }
+.explorer-chart[data-measure="tenure"] .row-bar { left: 0; right: auto; width: calc(100% * var(--size, 0)); }
+.row-value { font-size: .9rem; font-variant-numeric: tabular-nums; text-align: right; }
+@media (prefers-reduced-motion: no-preference) {
+  .explorer-chart[data-motion] .row-bar { transition: width 200ms cubic-bezier(.23, 1, .32, 1); }
+}
+.explorer-notes { margin-top: 1rem; }
+.explorer-notes p { max-width: 70ch; font: 1.04rem/1.55 var(--serif); }
+.explorer-notes p + p { margin-top: .5rem; }
+.explorer.is-enhanced .explorer-notes p:not([data-current]) { display: none; }
+.table-note { max-width: 70ch; margin-top: 1.1rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.table-scroll { margin-top: .75rem; overflow-x: auto; container-type: inline-size; }
+.table-scroll:focus-visible { outline-offset: 2px; }
+#relocation-table { width: 100%; min-width: 50rem; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+#relocation-table caption { position: sticky; left: 0; max-width: 100cqw; padding-bottom: .5rem; color: var(--ink); font-size: .88rem; font-weight: 650; line-height: 1.4; text-align: left; }
+#relocation-table th, #relocation-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
+#relocation-table th[scope="row"], #relocation-table thead th:first-child { min-width: 10rem; text-align: left; }
+#relocation-table thead th { font-weight: 700; }
+.scale-takeaway { margin-top: clamp(1.5rem, 4vw, 2.25rem); padding-left: .9rem; border-left: 5px solid var(--line); }
+.place-note { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+
+/* The proposed passage is set as a textbook page. */
+.textbook-insert { background: var(--concrete); }
+.insert-grid, .judgment-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 1.2rem clamp(2rem, 5vw, 5rem); }
+.insert-copy { max-width: 74ch; padding: clamp(1.1rem, 3.4vw, 2.6rem); border: 1px solid var(--rule); background: var(--tile); }
+.insert-note { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--muted); font: .95rem/1.5 var(--sans); }
+.insert-copy h3 { margin-bottom: .8rem; font: 650 clamp(1.45rem, 2.4vw, 2.05rem)/1.15 var(--serif); }
+
+.sources { margin: 0; padding-left: 1.6rem; columns: 2 30rem; column-gap: clamp(2rem, 5vw, 4rem); }
+.sources li { break-inside: avoid; padding: .6rem 0 .6rem .25rem; font: .98rem/1.52 var(--serif); overflow-wrap: anywhere; }
+.sources li::marker { color: var(--line); font: 700 .95rem var(--sans); }
+.sources li:target { background: var(--concrete); box-shadow: -.3rem 0 var(--line); }
+.footer { background: var(--ink); color: var(--tile); }
+.footer a { color: inherit; }
+.footer :focus-visible { outline-color: var(--tile); }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1.5rem; padding-block: 1.1rem; font-size: .95rem; }
+
+@media (max-width: 1240px) {
+  .concept-grid { grid-template-columns: minmax(0, 1fr); }
+  .concept-name { position: static; padding-top: .45rem; border-top-width: 5px; font-size: clamp(2.5rem, 7vw, 3.4rem); }
+}
+@media (max-width: 960px) {
+  .hoarding-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-lede { max-width: 44rem; }
+  .ledger, .flow-evidence, .scale-pair { grid-template-columns: minmax(0, 1fr); }
+  .place-lead { grid-template-columns: minmax(0, 1fr); }
+  .place-photo { max-width: 30rem; }
+}
+/* Short desktop windows: keep both building scales in the crop and the whole headline above the fold. */
+@media (min-width: 721px) and (max-height: 720px) {
+  .hero-photo img { height: 48vh; min-height: 12rem; object-position: center 87%; }
+  h1 { font-size: clamp(2.6rem, 9vh, 6.9rem); }
+  .hoarding-grid { padding-block: 1.1rem; }
+}
+/* When the explorer is narrower than about 49 text widths (below 1300 px viewports at normal text size, and at wider
+   viewports when text is enlarged), each group label stacks above its bar so the bars and axis labels keep the width. */
+@container explorer (max-width: 48.9rem) {
+  .explorer-chart { --value: 7.5rem; }
+  .explorer-row { grid-template-columns: minmax(0, 1fr) var(--value); }
+  .row-label { grid-column: 1 / -1; }
+  /* The direction labels stay over the bar track, as the bars do; the value column keeps its own space. */
+  .explorer-chart:not([data-measure="tenure"]) .explorer-axis { grid-template-columns: minmax(0, 1fr) var(--value); grid-template-areas: "track ."; }
+  .explorer-chart[data-measure="tenure"] .explorer-axis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--value); grid-template-areas: "worse better ."; }
+}
+/* Phones: each bar gets the full width, with the direction labels over the bar and the value below it. */
+@media (max-width: 720px) {
+  .explorer-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .explorer-chart:not([data-measure="tenure"]) .explorer-axis { grid-template-columns: minmax(0, 1fr); grid-template-areas: "track"; }
+  .explorer-chart[data-measure="tenure"] .explorer-axis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "worse better"; }
+  .row-value { text-align: left; }
+  .explorer-row + .explorer-row { margin-top: .35rem; }
+}
+/* Shown by default, so readers without the script still learn the table can scroll; the script hides it whenever
+   every column already fits. */
+.scroll-cue { display: block; margin-top: .75rem; color: var(--ink); font-size: .88rem; font-weight: 650; }
+.scroll-cue[hidden] { display: none; }
+.scroll-cue + .table-scroll { margin-top: .3rem; }
+@media (max-width: 720px) {
+  .masthead-inner { flex-direction: column; align-items: start; padding-top: .6rem; }
+  .masthead nav { width: 100%; justify-content: space-between; gap: 0 .55rem; }
+  .masthead nav a { font-size: .9rem; }
+  .hero-photo img { height: auto; aspect-ratio: 1.45; }
+  .hero-photo figcaption { position: static; padding-inline: var(--gutter); }
+  h1 { font-size: clamp(2.9rem, 14.5vw, 4.4rem); }
+  .insert-grid, .judgment-grid { grid-template-columns: minmax(0, 1fr); }
+  .concept-name { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+  .insert-grid .chapter-heading { margin-bottom: 0; }
+  .textbook-edit ins { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .hero-photo img { aspect-ratio: 1.8; }
+  /* Columns drop as text grows, so enlarged text never forces sideways scrolling. */
+  .masthead nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.3em), 1fr)); column-gap: .3rem; }
+}
+
+/* Print: a compact single column with every summary, both satellite frames, the maps, and the full table. */
+@page { margin: 14mm 14mm; }
+@media print {
+  .skip, .masthead nav, .compare-control, .explorer-controls, .explorer-chart, .edit-toggle, .compare-grip, .compare-overlay-top, .primary-link, .scroll-cue { display: none !important; }
+  body { font-size: 10pt; background: #fff; }
+  .wrap { width: 100%; }
+  .chapter, .intro { padding-block: 1.2rem; }
+  .hero-photo img { height: auto; max-height: 9cm; }
+  .hoarding-grid { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 18pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .prose p, .ledger p, .ladder-text p, .scale-pair p, .scale-takeaway, .flow-evidence article > p:last-child, .chapter-heading > p { font-size: 10pt; line-height: 1.45; max-width: none; }
+  .concept-grid, .insert-grid, .judgment-grid, .feature, .place-lead, .scale-pair, .textbook-comparison { grid-template-columns: minmax(0, 1fr) !important; }
+  .concept-name { position: static; padding-top: .2rem; border-top-width: 3px; font-size: 20pt; }
+  /* Block flow lets each heading stay with the text that follows it. */
+  .concept-grid, .insert-grid, .judgment-grid { display: block !important; }
+  .concept-name, .judgment-grid > h2 { break-after: avoid; }
+  .concept-name { margin-bottom: .4rem; }
+  .judgment-grid > h2 { margin-bottom: .5rem; }
+  /* Multi-column flow lets the three accounts continue onto the next page instead of moving there whole. */
+  .ledger, .flow-evidence { display: block; columns: 3; column-gap: .8rem; }
+  .ledger article, .flow-evidence article { margin-bottom: .6rem; }
+  /* In print each map follows its heading, with the caption beside it, so a map and caption move together and the
+     text after them still fills the page. 7.4 cm wide keeps the maps' smallest labels at 12 CSS px or more. */
+  .ladder-step { display: block; }
+  .ladder-figure { display: grid; grid-template-columns: 7.4cm minmax(0, 1fr); gap: .8rem; align-items: end; max-width: none; margin: .4rem 0 .6rem; break-inside: avoid; }
+  .ladder-figure img { width: 7.4cm; height: auto; }
+  .ladder-step + .ladder-step { margin-top: .8rem; }
+  /* Ladder maps may move to the next page on their own, so the text beside them still fills the page. */
+  .compare-frame, .place-photo, .links-map, tr, .ladder-figure figcaption { break-inside: avoid; }
+  .textbook-edit ins, .textbook-edit blockquote { orphans: 3; widows: 3; }
+  .place-photo { max-width: 9cm; }
+  .links-map img { width: auto; max-width: 100%; max-height: 15cm; margin-inline: auto; }
+  .limit { margin-top: .6rem; }
+  .table-note { break-after: avoid; }
+  .table-scroll, #relocation-table { break-inside: avoid; }
+  .compare { max-width: none; margin-top: .8rem; }
+  /* The images, their dates, and the credit that opens the caption stay together; the rest of the caption may continue. */
+  .compare-frame { break-after: avoid; }
+  .compare > figcaption { orphans: 3; }
+  .footer { display: none; }
+  .compare-frame, .compare.is-enhanced .compare-frame { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: 0; cursor: auto; }
+  .compare.is-enhanced .compare-image { grid-area: auto; }
+  .compare.is-enhanced .compare-image .compare-overlay { display: block; }
+  .compare.is-enhanced .compare-before > img { clip-path: none; }
+  .compare.is-enhanced .compare-image figcaption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: .3rem; }
+  .compare-dates { display: none; }
+  .compare.is-enhanced .compare-frame::after { display: none; }
+  .explorer { padding: .6rem; }
+  .explorer.is-enhanced .explorer-notes p:not([data-current]) { display: block; }
+  .explorer-notes p { font-size: 9.5pt; }
+  .table-scroll { overflow: visible; }
+  #relocation-table { min-width: 0; font-size: 7.5pt; }
+  #relocation-table th[scope="row"], #relocation-table thead th:first-child { min-width: 0; }
+  #relocation-table th, #relocation-table td { padding: .2rem .25rem; }
+  /* The Insert label runs into its passage, so the two always paginate together. */
+  .textbook-edit ins { display: block !important; }
+  .ins-label { display: inline; margin-right: .4rem; }
+  .sources { columns: 2; font-size: 8.5pt; }
+  .sources li { padding-block: .12rem; font-size: 8.5pt; line-height: 1.32; }
+  .hoarding { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* OpenStreetMap's attribution guidelines ask for the licence address in print. */
+  a[href="https://www.openstreetmap.org/copyright"]::after { content: " (openstreetmap.org/copyright)"; }
+}
+@media (forced-colors: active) {
+  .compare.is-enhanced .compare-frame::after { width: 5px; background: CanvasText; border-inline: 1px solid Canvas; box-shadow: none; }
+  .row-track, .row-bar { forced-color-adjust: none; }
+}

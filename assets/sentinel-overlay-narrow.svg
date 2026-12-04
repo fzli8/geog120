@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="663" height="711" viewBox="0 0 663 711" role="img" aria-labelledby="title description">
+  <title id="title">Landmarks for the Baishizhou satellite comparison</title>
+  <desc id="description">Shennan Avenue and Baishizhou station are plotted on the shared Sentinel crop grid with a 500-metre scale bar and a true north arrow.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 34px; font-weight: 650; fill: #1d2528; stroke: #f4f6f5; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+    .mark { fill: none; stroke: #1d2528; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+    .halo { fill: none; stroke: #f4f6f5; stroke-width: 6px; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="halo" d="M161.98 334.75l-15 34"/>
+  <path class="mark" d="M161.98 334.75l-15 34"/>
+  <text x="24" y="402.75">Shennan Avenue</text>
+  <path class="halo" d="M292.88 357.86l17 28"/>
+  <path d="M292.88 357.86l17 28" fill="none" stroke="#006b31" stroke-width="2"/>
+  <circle cx="292.88" cy="357.86" r="6.5" fill="#006b31" stroke="#f4f6f5" stroke-width="3"/>
+  <text x="312.88" y="414.76">Baishizhou station</text>
+  <g transform="translate(626 73)">
+    <text x="0" y="-26" text-anchor="middle">N</text>
+    <path d="M0 -12L-9 12L0 7L9 12Z" transform="rotate(-1.14)" fill="#1d2528" stroke="#f4f6f5" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(24 682)">
+    <text x="75" y="-17" text-anchor="middle">500 m</text>
+    <path class="halo" d="M0 -6v12m0 -6h150m0 -6v12"/>
+    <path class="mark" d="M0 -6v12m0 -6h150m0 -6v12"/>
+  </g>
+</svg>
