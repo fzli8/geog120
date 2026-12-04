@@ -69,6 +69,7 @@ h2, h3, .textbook-edit, .concept-name { overflow-wrap: anywhere; }
 p, li, figcaption, blockquote, td, th, dd { overflow-wrap: break-word; }
 h1 { font-size: clamp(3rem, 7.2vw, 6.9rem); font-stretch: 62%; font-weight: 800; line-height: .9; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 .hero-subtitle { margin-top: .7rem; font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.25; }
+.hero-byline { margin-top: .75rem; color: #fff; font-size: .9rem; font-weight: 500; line-height: 1.35; }
 .hero-lede p { font: 1.1rem/1.58 var(--serif); }
 .hoarding a { color: inherit; }
 /* Citation underlines on the blue band follow the white text so they stay visible. */
